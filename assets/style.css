@@ -1,11 +1,12 @@
 :root {
-  --paper: #F2F4F6;
+  --paper: #F3F5F8;
   --surface: #FFFFFF;
-  --ink: #172231;
+  --ink: #14213D;
   --muted: #5A6576;
   --rule: #D3D9E0;
-  --macro: #0E6470;
-  --deals: #9A6A12;
+  --macro: #1D3B6E;
+  --deals: #B8892B;
+  --deals-text: #8A6416;
   --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --wrap: 68rem;
@@ -34,10 +35,7 @@ a:hover { text-decoration-thickness: 2px; }
 .site-header { border-bottom: 1px solid var(--rule); background: var(--paper); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.1rem; flex-wrap: wrap; }
 .brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; text-decoration: none; }
-.brand-mark { display: inline-flex; flex-direction: column; gap: 3px; }
-.brand-mark i { display: block; height: 5px; border-radius: 1px; }
-.brand-mark i:first-child { width: 22px; background: var(--macro); }
-.brand-mark i:last-child { width: 14px; margin-left: 8px; background: var(--deals); }
+.brand-mark { display: block; width: 32px; height: 32px; border-radius: 50%; }
 .main-nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
 .main-nav a { text-decoration: none; font-weight: 500; color: var(--muted); padding-block: .2rem; border-bottom: 2px solid transparent; }
 .main-nav a:hover { color: var(--ink); }
@@ -57,10 +55,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Feature */
 .feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 3rem;
-  align-items: start;
+  display: block;
   padding-block: 2.5rem;
   border-top: 1px solid var(--rule);
 }
@@ -97,7 +92,7 @@ a:hover { text-decoration-thickness: 2px; }
 .tag { font-size: .85rem; font-weight: 500; text-decoration: none; padding: .12rem .55rem; border-radius: 3px; border: 1px solid var(--rule); background: var(--surface); color: var(--muted); }
 .tag:hover { color: var(--ink); border-color: var(--muted); }
 .tag-macro { color: var(--macro); border-color: color-mix(in srgb, var(--macro) 35%, white); }
-.tag-deals { color: var(--deals); border-color: color-mix(in srgb, var(--deals) 35%, white); }
+.tag-deals { color: var(--deals-text); border-color: color-mix(in srgb, var(--deals) 35%, white); }
 
 /* Tracks */
 .tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding-block: 3rem; border-top: 1px solid var(--rule); }
@@ -123,7 +118,7 @@ a:hover { text-decoration-thickness: 2px; }
 .page-head { padding-block: 3.5rem 2rem; }
 .page-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -0.03em; margin: 0 0 .75rem; font-weight: 800; }
 .page-head.track-macro h1 { color: var(--macro); }
-.page-head.track-deals h1 { color: var(--deals); }
+.page-head.track-deals h1 { color: var(--deals-text); }
 .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
 .filters a { text-decoration: none; border: 1px solid var(--rule); background: var(--surface); padding: .3rem .8rem; border-radius: 3px; font-size: .95rem; }
 .list-section { padding-bottom: 4rem; }
@@ -136,10 +131,10 @@ a:hover { text-decoration-thickness: 2px; }
 .video-head .date { color: var(--muted); margin: 0 0 1.75rem; }
 .player { aspect-ratio: 16 / 9; background: var(--ink); border-radius: 6px; overflow: hidden; }
 .player iframe { width: 100%; height: 100%; border: 0; display: block; }
-.player-soon { display: grid; place-items: center; text-align: center; color: #E6EBF0; background: linear-gradient(135deg, var(--macro), #1C3440 55%, var(--deals)); }
+.player-soon { display: grid; place-items: center; text-align: center; color: #E6EBF0; background: linear-gradient(135deg, var(--macro), var(--ink) 60%, #6E5418); }
 .player-soon p { font-size: 1.2rem; line-height: 1.6; margin: 0; padding: 1rem; }
 .player-soon a { color: #fff; font-weight: 600; }
-.video-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 3rem; margin-top: 2.5rem; align-items: start; }
+.video-body { display: block; max-width: 44rem; margin-top: 2.5rem; align-items: start; }
 .notes h2 { font-size: 1.2rem; margin: 2rem 0 .75rem; }
 .points, .sources { padding-left: 1.2rem; margin: 0; }
 .points li { font-family: var(--serif); font-size: 1.08rem; line-height: 1.65; margin-bottom: .6rem; }
@@ -153,7 +148,8 @@ a:hover { text-decoration-thickness: 2px; }
   width: 11rem; aspect-ratio: 1; border-radius: 50%;
   display: grid; place-items: center;
   font-size: 2.6rem; font-weight: 800; color: #fff;
-  background: linear-gradient(160deg, var(--macro), var(--deals));
+  background: var(--ink); color: var(--deals);
+  font-family: Georgia, "Times New Roman", serif;
   object-fit: cover;
 }
 .about-text h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); letter-spacing: -0.03em; margin: 0 0 1rem; }

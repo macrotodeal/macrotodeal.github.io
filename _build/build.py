@@ -51,6 +51,7 @@ def page(title, body, depth=0, current=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="{p}assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{p}assets/style.css">
 </head>
 <body>
@@ -58,7 +59,7 @@ def page(title, body, depth=0, current=""):
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="{p}index.html" aria-label="{SITE} home">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+      <img class="brand-mark" src="{p}assets/logo.svg" alt="" width="32" height="32">
       <span>Macro to Deal</span>
     </a>
     <nav class="main-nav" aria-label="Main">
@@ -116,7 +117,6 @@ def build_home(vids):
     feat = vids[0] if vids else None
     if feat:
         label = "First video, out " + fmt_date(feat["date"]) if feat["status"] == "upcoming" else "Latest video, " + fmt_date(feat["date"])
-        chain = feat.get("chain") or DEFAULT_CHAIN
         feature = f"""
 <section class="feature wrap">
   <div class="feature-text">
@@ -125,10 +125,6 @@ def build_home(vids):
     <p class="lede">{e(feat['summary'])}</p>
     {tags(feat, 0)}
   </div>
-  <figure class="feature-chain">
-    <figcaption>How this one reaches the deal table</figcaption>
-    {chain_html(chain)}
-  </figure>
 </section>"""
     else:
         feature = ""
@@ -136,8 +132,8 @@ def build_home(vids):
     deals = [v for v in vids if v["track"] == "deals"][:5]
     body = f"""
 <section class="hero wrap">
-  <h1>How the world's economy moves the deals.</h1>
-  <p class="hero-sub">Short explainers on global macro and private equity. About five minutes each, made by someone who works on deals. Free, always.</p>
+  <h1>Global macro and deals, explained.</h1>
+  <p class="hero-sub">Short explainers on the world economy and on private equity deals, made by someone who works on deals.</p>
 </section>
 {feature}
 <section class="tracks wrap">
@@ -153,7 +149,7 @@ def build_home(vids):
   </div>
 </section>
 <section class="about-strip wrap">
-  <p>Made by <a href="about.html">Jawahar Reddy</a>, a Chartered Accountant, CFA charterholder and private equity investor working on cross-border deals.</p>
+  <p>Made by <a href="about.html">Jawahar Reddy</a>: Chartered Accountant, CFA charterholder and CIMA, and a private equity investor working on cross-border deals.</p>
 </section>"""
     return page("", body)
 
@@ -161,7 +157,7 @@ def build_home(vids):
 def build_track(vids, key):
     vs = [v for v in vids if v["track"] == key]
     desc = {
-        "macro": "Rates, spreads, central banks, currencies and growth: what's moving, and what it means for capital and deals.",
+        "macro": "Rates, spreads, central banks, currencies and growth: what's moving around the world, and why.",
         "deals": "Private equity deals and ideas, explained with the industry and economy around them. Public deals only.",
     }[key]
     present = [r for r in REGIONS if any(r in v["regions"] for v in vs)]
@@ -185,14 +181,12 @@ def build_regions(vids):
     sections = []
     for r, name in REGIONS.items():
         vs = [v for v in vids if r in v["regions"]]
-        if not vs:
-            continue  # empty regions stay hidden
-        sections.append(f'<section class="region wrap" id="{r}"><h2>{name}</h2>{list_or_empty(vs, "")}</section>')
+        sections.append(f'<section class="region wrap" id="{r}"><h2>{name}</h2>{list_or_empty(vs, "Nothing here yet. Coming soon.")}</section>')
     content = "".join(sections) or '<p class="wrap empty">Regions appear here as videos are published.</p>'
     body = f"""
 <section class="page-head wrap">
   <h1>Regions</h1>
-  <p class="lede">Every video, sorted by where in the world it happens. A region appears once it has its first video.</p>
+  <p class="lede">Every video, sorted by where in the world it happens.</p>
 </section>
 {content}"""
     return page("Regions", body, current="regions")
@@ -213,8 +207,7 @@ def build_video(v):
     sources = ""
     if v.get("sources"):
         sources = "<h2>Sources</h2><ul class='sources'>" + "".join(f'<li><a href="{e(s["url"])}">{e(s["title"])}</a></li>' for s in v["sources"]) + "</ul>"
-    chain = v.get("chain")
-    chain_block = f'<figure class="feature-chain side"><figcaption>How this one reaches the deal table</figcaption>{chain_html(chain)}</figure>' if chain else ""
+    chain_block = ""
     body = f"""
 <article class="video wrap">
   <header class="video-head">
@@ -242,9 +235,8 @@ def build_about():
   <div class="portrait" aria-hidden="true">JR</div>
   <div class="about-text">
     <h1>Jawahar Reddy</h1>
-    <p class="lede">Chartered Accountant, CFA charterholder and CIMA. I work in private equity on cross-border deals across India, the Middle East, Europe and Asia, and I publish macroeconomic research on SSRN and ET Edge Insights.</p>
-    <p>Macro to Deal is where I explain the economic forces that end up on a deal team's table: why a spread widens, why a central bank moves, and what that does to valuations and deals. Each video is short enough for a commute and built on public sources.</p>
-    <p>It's free and will stay free. No courses, no paid groups, no stock tips.</p>
+    <p class="lede">Chartered Accountant, CFA charterholder and CIMA. Private equity investor working on cross-border deals. I publish macroeconomic research on SSRN and ET Edge Insights.</p>
+    <p>Macro to Deal covers two things: the world economy (rates, spreads, central banks, currencies and growth) and private equity deals. Each video is short enough for a commute and built on public sources.</p>
     <p>To get in touch, write to <a href="mailto:macrotodeal@gmail.com">macrotodeal@gmail.com</a>.</p>
   </div>
 </section>"""
