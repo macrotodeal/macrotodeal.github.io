@@ -75,7 +75,7 @@ def page(title, body, depth=0, current=""):
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>Personal views. Education only, not investment advice. Public sources only. <a href="{p}disclaimer.html">Full disclaimer</a></p>
+    <p>Personal views. Education only, not investment advice or a recommendation. Public sources only. <a href="{p}disclaimer.html">Full disclaimer</a></p>
     <p><a href="{YOUTUBE}">YouTube</a> <span aria-hidden="true">/</span> <a href="mailto:{EMAIL}">{EMAIL}</a> <span aria-hidden="true">/</span> © {datetime.date.today().year} Macro to Deal</p>
   </div>
 </footer>
@@ -158,7 +158,7 @@ def build_track(vids, key):
     vs = [v for v in vids if v["track"] == key]
     desc = {
         "macro": "Rates, spreads, central banks, currencies and growth: what's moving around the world, and why.",
-        "deals": "Private equity deals and ideas, explained with the industry and economy around them. Public deals only.",
+        "deals": "Private equity deals and ideas, explained with the industry and economy around them.",
     }[key]
     present = [r for r in REGIONS if any(r in v["regions"] for v in vs)]
     filters = ""
