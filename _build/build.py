@@ -172,7 +172,7 @@ def build_track(vids, key):
   {filters}
 </section>
 <section class="wrap list-section">
-  {list_or_empty(vs, "Nothing here yet. The first video lands on 10 December.")}
+  {list_or_empty(vs, "Nothing here yet. Coming soon.")}
 </section>"""
     return page(TRACKS[key], body, current=key)
 
