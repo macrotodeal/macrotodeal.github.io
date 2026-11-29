@@ -186,7 +186,6 @@ def build_regions(vids):
     body = f"""
 <section class="page-head wrap">
   <h1>Regions</h1>
-  <p class="lede">Every video, sorted by where in the world it happens.</p>
 </section>
 {content}"""
     return page("Regions", body, current="regions")
