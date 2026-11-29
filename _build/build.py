@@ -149,7 +149,7 @@ def build_home(vids):
   </div>
 </section>
 <section class="about-strip wrap">
-  <p>Made by <a href="about.html">Jawahar Reddy</a>: Chartered Accountant, CFA charterholder and CIMA, and a private equity investor working on cross-border deals.</p>
+  <p>Made by <a href="about.html">Jawahar Reddy</a>, a private equity investor working on cross-border deals.</p>
 </section>"""
     return page("", body)
 
