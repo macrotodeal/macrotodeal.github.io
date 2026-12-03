@@ -140,7 +140,7 @@ def build_home(vids):
   <div class="track track-macro">
     <h2><a href="macro.html">Macro</a></h2>
     <p class="track-desc">Rates, spreads, central banks and currencies, and why they matter.</p>
-    {list_or_empty(macro, "Macro videos start on 10 December.")}
+    {list_or_empty(macro, "Macro videos start on 13 December.")}
   </div>
   <div class="track track-deals">
     <h2><a href="deals.html">Deals</a></h2>
